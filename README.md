@@ -1,102 +1,57 @@
-# New Nx Repository
+# Lambda Studio
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+[Nx](https://nx.dev) monorepo for the Lambda Studio platform. [lambda-studio.uk](https://lambda-studio.uk)
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+Licence: Apache-2.0. Package manager: pnpm.
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/nx-api/js?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!## Generate a library
+## Tech stack
 
-```sh
-npx nx g @nx/js:lib packages/pkg1 --publishable --importPath=@my-org/pkg1
-```
+- **Nx** 22, **pnpm**, Node 20
+- **Apps:** Next.js 16, React 19; e2e with Playwright
+- **Shared:** Tailwind 4, Prisma, Storybook 10, Vitest, Jest
 
-## Run tasks
+## Repository structure
 
-To build the library use:
+- **Apps:** `apps/platform` (Next.js application), `apps/platform-e2e` (Playwright e2e tests)
+- **Packages:** `auth` (authentication), `db` (Prisma schema and client), `design` (UI components and Storybook), `editor` (screenplay/editor), `theme`, `css`, `context`, `invariant`, `isomorphic-helpers`, `testing`
 
-```sh
-npx nx build pkg1
-```
+## Getting started
 
-To run any task with Nx use:
-
-```sh
-npx nx <target> <project-name>
-```
-
-These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
-
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Versioning and releasing
-
-To version and release the library use
-
-```
-npx nx release
-```
-
-Pass `--dry-run` to see what would happen without actually releasing the library.
-
-[Learn more about Nx release &raquo;](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Keep TypeScript project references up to date
-
-Nx automatically updates TypeScript [project references](https://www.typescriptlang.org/docs/handbook/project-references.html) in `tsconfig.json` files to ensure they remain accurate based on your project dependencies (`import` or `require` statements). This sync is automatically done when running tasks such as `build` or `typecheck`, which require updated references to function correctly.
-
-To manually trigger the process to sync the project graph dependencies information to the TypeScript project references, run the following command:
+**Prerequisites:** Node 20, pnpm.
 
 ```sh
-npx nx sync
+pnpm install
 ```
 
-You can enforce that the TypeScript project references are always in the correct state when running in CI by adding a step to your CI job configuration that runs the following command:
+You may need a `.env.local` (or similar) for the platform app; see app-specific config.
 
-```sh
-npx nx sync:check
-```
+## Development and tasks
 
-[Learn more about nx sync](https://nx.dev/reference/nx-commands#sync)
+Run tasks via Nx: `nx run <project> <target>` or `nx run-many -t <target1> <target2> ... -p <project>`.
 
-## Nx Cloud
+**Root scripts:**
 
-Nx Cloud ensures a [fast and scalable CI](https://nx.dev/ci/intro/why-nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
+| Script       | Command        | Description                          |
+| ------------ | -------------- | ------------------------------------ |
+| Dev          | `pnpm dev`     | Runs dev for all apps (tag:app)      |
+| Build        | `pnpm build`   | Build all projects                   |
+| Storybook    | `pnpm storybook` or `pnpm sb` | Design system on port 6006 |
 
-- [Remote caching](https://nx.dev/ci/features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task distribution across multiple machines](https://nx.dev/ci/features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Automated e2e test splitting](https://nx.dev/ci/features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task flakiness detection and rerunning](https://nx.dev/ci/features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+**Common targets:** `lint`, `test`, `typecheck`, `e2e-ci`. Example: `nx run-many -t lint test build typecheck`.
 
-### Set up CI (non-Github Actions CI)
+## Nx reference
 
-**Note:** This is only required if your CI provider is not GitHub Actions.
-
-Use the following command to configure a CI workflow for your workspace:
-
-```sh
-npx nx g ci-workflow
-```
-
-[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Install Nx Console
-
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
-
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+- **Run tasks:** `nx <target> <project-name>`. Targets are inferred or defined in `project.json` / `package.json`. [Run tasks](https://nx.dev/features/run-tasks)
+- **Project graph:** `npx nx graph`
+- **TypeScript project references:** Nx keeps `tsconfig.json` project references in sync. Run `nx sync` manually, or `nx sync:check` in CI. [nx sync](https://nx.dev/reference/nx-commands#sync)
+- **Versioning and release:** `nx release` (use `--dry-run` to preview). [Nx release](https://nx.dev/features/manage-releases)
+- **Nx Cloud:** This repo’s CI uses Nx Cloud (see `.github/workflows/ci.yml`) for remote caching, task distribution, e2e splitting, and flakiness detection. [Nx on CI](https://nx.dev/ci/intro/ci-with-nx)
+- **Nx Console:** IDE extension for running tasks and generating code. [Install Nx Console](https://nx.dev/getting-started/editor-setup)
 
 ## Useful links
 
-Learn more:
-
-- [Learn more about this workspace setup](https://nx.dev/nx-api/js?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-And join the Nx community:
-
-- [Discord](https://go.nx.dev/community)
-- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [Our YouTube channel](https://www.youtube.com/@nxdevtools)
-- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+- [Nx workspace setup](https://nx.dev/nx-api/js)
+- [Nx on CI](https://nx.dev/ci/intro/ci-with-nx)
+- [Nx release](https://nx.dev/features/manage-releases)
+- [Nx plugins](https://nx.dev/concepts/nx-plugins)
+- [Nx community (Discord)](https://go.nx.dev/community)
