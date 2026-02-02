@@ -1,2 +1,14 @@
 packages:
-  - 'packages/*'
+  - packages/*
+  - apps/*
+  - tools/*
+  - domains/*
+
+onlyBuiltDependencies:
+  - '@parcel/watcher'
+  - '@prisma/engines'
+  - core-js
+  - less
+  - prisma
+  - sharp
+  - unrs-resolver

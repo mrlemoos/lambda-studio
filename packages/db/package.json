@@ -1,0 +1,62 @@
+{
+  "name": "@lambda-studio/db",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@prisma/client": "~7.3.0",
+    "@prisma/adapter-pg": "~7.3.0",
+    "tslib": "^2.3.0",
+    "prisma": "~7.3.0",
+    "pg": "~8.18.0"
+  },
+  "devDependencies": {
+    "@types/pg": "~8.16.0"
+  },
+  "peerDependencies": {
+    "@lambda-studio/invariant": "workspace:*"
+  },
+  "nx": {
+    "targets": {
+      "generate": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "pnpm dlx prisma generate && pnpm dlx @better-auth/cli@latest generate --config=$(pwd)/../auth/src/lib/auth.ts",
+          "cwd": "{projectRoot}"
+        }
+      },
+      "migrate": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "pnpm dlx prisma migrate dev",
+          "cwd": "{projectRoot}"
+        },
+        "dependsOn": [
+          "generate"
+        ]
+      },
+      "studio": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "pnpm dlx prisma studio",
+          "cwd": "{projectRoot}"
+        },
+        "dependsOn": [
+          "generate",
+          "migrate"
+        ]
+      }
+    }
+  }
+}

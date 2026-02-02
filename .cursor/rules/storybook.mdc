@@ -1,0 +1,128 @@
+---
+alwaysApply: true
+---
+
+# Storybook Stories Guidelines
+
+## Story Structure
+
+### Use `args` over `render` functions
+
+Always prefer using `args` to pass props and children to components in stories, rather than using the `render` function.
+
+**Do this:**
+
+```tsx
+export const Default: Story = {
+  args: {
+    children: [
+      <Component.Item key="1">Item 1</Component.Item>,
+      <Component.Item key="2">Item 2</Component.Item>,
+    ],
+  },
+};
+```
+
+**Not this:**
+
+```tsx
+export const Default: Story = {
+  render: () => (
+    <Component>
+      <Component.Item>Item 1</Component.Item>
+      <Component.Item>Item 2</Component.Item>
+    </Component>
+  ),
+};
+```
+
+### Benefits of using `args`
+
+- **Controls integration**: Args automatically appear in Storybook's Controls panel, allowing interactive prop changes
+- **Reusability**: Args can be easily composed and extended across stories
+- **Documentation**: Props are automatically documented in the Docs tab
+- **Actions**: Args work seamlessly with Storybook actions
+
+### When to use `render` functions
+
+Use the `render` function only when you need:
+
+- Complex state management (hooks like `useState`, `useCallback`)
+- Dynamic behavior that can't be expressed through static args
+- Multiple components or wrapper elements that aren't part of the component API
+
+**Example of appropriate `render` usage:**
+
+```tsx
+export const WithState: Story = {
+  render: () => {
+    const [selected, setSelected] = useState('item1');
+    return (
+      <Component value={selected} onChange={setSelected}>
+        {/* ... */}
+      </Component>
+    );
+  },
+};
+```
+
+## Key Guidelines
+
+### Children as arrays
+
+When passing children through `args`, always use an array with proper React keys:
+
+```tsx
+args: {
+  children: [
+    <Item key="1">First</Item>,
+    <Item key="2">Second</Item>,
+  ],
+}
+```
+
+### Props on parent component
+
+Component props should be passed directly in `args`, not nested in the render function:
+
+```tsx
+// Good
+args: {
+  className: 'custom-class',
+  disabled: true,
+  children: [/* ... */],
+}
+
+// Bad
+render: () => <Component className="custom-class" disabled>...</Component>
+```
+
+### Type safety
+
+Always use the proper type for Story objects:
+
+```tsx
+type Story = StoryObj<ComponentName.Props>;
+
+export const MyStory: Story = {
+  args: {
+    // TypeScript will validate these match the component props
+  },
+};
+```
+
+## Meta Configuration
+
+Set up the meta object with proper types:
+
+```tsx
+const meta: Meta<ComponentName.Props> = {
+  title: 'Design System/ComponentName',
+  component: ComponentName,
+  args: {
+    // Default args for all stories
+  },
+};
+export default meta;
+type Story = StoryObj<ComponentName.Props>;
+```

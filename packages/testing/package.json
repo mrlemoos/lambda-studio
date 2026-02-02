@@ -1,0 +1,22 @@
+{
+  "name": "@lambda-studio/testing",
+  "version": "0.0.1",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "devDependencies": {
+    "@testing-library/dom": "~10.4.1",
+    "@testing-library/react": "~16.3.2",
+    "@testing-library/user-event": "~14.6.1",
+    "jsdom": "~27.4.0"
+  }
+}

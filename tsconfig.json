@@ -2,5 +2,45 @@
   "extends": "./tsconfig.base.json",
   "compileOnSave": false,
   "files": [],
-  "references": []
+  "references": [
+    {
+      "path": "./packages/editor"
+    },
+    {
+      "path": "./packages/design"
+    },
+    {
+      "path": "./packages/css"
+    },
+    {
+      "path": "./packages/context"
+    },
+    {
+      "path": "./packages/invariant"
+    },
+    {
+      "path": "./packages/testing"
+    },
+    {
+      "path": "./packages/theme"
+    },
+    {
+      "path": "./packages/isomorphic-helpers"
+    },
+    {
+      "path": "./apps/platform-e2e"
+    },
+    {
+      "path": "./apps/platform"
+    },
+    {
+      "path": "./packages/auth"
+    },
+    {
+      "path": "./packages/db"
+    },
+    {
+      "path": "./tools/docker"
+    }
+  ]
 }

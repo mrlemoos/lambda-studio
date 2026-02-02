@@ -1,0 +1,25 @@
+{
+  "name": "@lambda-studio/platform",
+  "version": "0.0.1",
+  "private": true,
+  "dependencies": {
+    "@prisma/client": "~7.3.0",
+    "@lambda-studio/auth": "workspace:*",
+    "@lambda-studio/css": "workspace:*",
+    "@lambda-studio/context": "workspace:*",
+    "@lambda-studio/db": "workspace:*",
+    "@lambda-studio/design": "workspace:*",
+    "@lambda-studio/editor": "workspace:*",
+    "@lambda-studio/invariant": "workspace:*",
+    "@lambda-studio/isomorphic-helpers": "workspace:*",
+    "@lambda-studio/theme": "workspace:*",
+    "next": "~16.0.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "nx": {
+    "tags": [
+      "app"
+    ]
+  }
+}

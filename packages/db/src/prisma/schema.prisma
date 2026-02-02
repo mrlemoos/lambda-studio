@@ -1,0 +1,351 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Project {
+  id       String @id @default(uuid())
+  publicId String @unique @default(cuid())
+
+  name        String
+  description String?
+
+  ownerId String
+  owner   User   @relation(fields: [ownerId], references: [id])
+
+  scripts    Script[]
+  members    ProjectMember[]
+  activities Activity[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+}
+
+model Script {
+  id       String @id @default(uuid())
+  publicId String @unique @default(cuid())
+
+  // Title page info
+  title             String  @default("Untitled")
+  subtitle          String?
+  byCredits         String?
+  copyrightFootnote String?
+
+  // Metadata
+  status ScriptStatus @default(DRAFT)
+
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  ownerId String
+  owner   User   @relation(fields: [ownerId], references: [id])
+
+  drafts     ScriptDraft[]
+  comments   Comment[]
+  activities Activity[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+}
+
+enum ScriptStatus {
+  DRAFT
+  SUBMITTED
+  APPROVED
+  REJECTED
+  DONE
+}
+
+enum ScriptElementType {
+  Action        @map("ACTION")
+  CharacterName @map("CHARACTER_NAME")
+  Dialogue      @map("DIALOGUE")
+  Parenthetical @map("PARENTHETICAL")
+  SceneHeading  @map("SCENE_HEADING")
+  Transition    @map("TRANSITION")
+}
+
+model ScriptElement {
+  id       String @id @default(uuid())
+  publicId String @unique @default(cuid())
+
+  type    ScriptElementType
+  content String
+  order   Int
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  scriptDraftId String
+  scriptDraft   ScriptDraft @relation(fields: [scriptDraftId], references: [id], onDelete: Cascade)
+  comments      Comment[]
+
+  @@index([scriptDraftId, order])
+}
+
+model ScriptDraft {
+  id       String @id @default(uuid())
+  publicId String @unique @default(cuid())
+
+  version    Int     @default(1)
+  name       String?
+  isBaseline Boolean @default(false)
+
+  elements   ScriptElement[]
+  changes    DraftChange[]
+  comments   Comment[]
+  activities Activity[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  scriptId String
+  script   Script @relation(fields: [scriptId], references: [id], onDelete: Cascade)
+
+  @@index([scriptId, version])
+}
+
+enum MemberRole {
+  OWNER
+  EDITOR
+  COMMENTER
+  VIEWER
+}
+
+model ProjectMember {
+  id String @id @default(uuid())
+
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  role MemberRole @default(VIEWER)
+
+  invitedBy String?
+  invitedAt DateTime @default(now())
+
+  @@unique([projectId, userId])
+  @@index([userId])
+}
+
+model Comment {
+  id       String @id @default(uuid())
+  publicId String @unique @default(cuid())
+
+  content String
+
+  authorId String
+  author   User   @relation(fields: [authorId], references: [id])
+
+  scriptId String?
+  script   Script? @relation(fields: [scriptId], references: [id], onDelete: Cascade)
+
+  scriptDraftId String?
+  scriptDraft   ScriptDraft? @relation(fields: [scriptDraftId], references: [id], onDelete: Cascade)
+
+  scriptElementId String?
+  scriptElement   ScriptElement? @relation(fields: [scriptElementId], references: [id], onDelete: Cascade)
+
+  parentId String?
+  parent   Comment?  @relation("CommentThread", fields: [parentId], references: [id], onDelete: Cascade)
+  replies  Comment[] @relation("CommentThread")
+
+  resolved   Boolean   @default(false)
+  resolvedBy String?
+  resolvedAt DateTime?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([scriptId])
+  @@index([scriptDraftId])
+  @@index([scriptElementId])
+  @@index([authorId])
+}
+
+enum ActivityAction {
+  PROJECT_CREATED
+  PROJECT_UPDATED
+  PROJECT_DELETED
+  PROJECT_MEMBER_ADDED
+  PROJECT_MEMBER_REMOVED
+
+  SCRIPT_CREATED
+  SCRIPT_UPDATED
+  SCRIPT_DELETED
+  SCRIPT_STATUS_CHANGED
+
+  DRAFT_CREATED
+  DRAFT_UPDATED
+  DRAFT_PUBLISHED
+
+  ELEMENT_ADDED
+  ELEMENT_UPDATED
+  ELEMENT_DELETED
+  ELEMENT_REORDERED
+
+  COMMENT_ADDED
+  COMMENT_RESOLVED
+}
+
+model Activity {
+  id String @id @default(uuid())
+
+  action ActivityAction
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  projectId String?
+  project   Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  scriptId String?
+  script   Script? @relation(fields: [scriptId], references: [id], onDelete: Cascade)
+
+  scriptDraftId String?
+  scriptDraft   ScriptDraft? @relation(fields: [scriptDraftId], references: [id], onDelete: Cascade)
+
+  metadata Json?
+
+  createdAt DateTime @default(now())
+
+  @@index([projectId, createdAt])
+  @@index([scriptId, createdAt])
+  @@index([scriptDraftId, createdAt])
+  @@index([userId, createdAt])
+}
+
+enum ChangeType {
+  ELEMENT_ADDED
+  ELEMENT_MODIFIED
+  ELEMENT_DELETED
+  ELEMENT_MOVED
+}
+
+model DraftChange {
+  id String @id @default(uuid())
+
+  scriptDraftId String
+  scriptDraft   ScriptDraft @relation(fields: [scriptDraftId], references: [id], onDelete: Cascade)
+
+  changeType ChangeType
+
+  elementId String?
+
+  previousContent String?
+  newContent      String?
+  previousOrder   Int?
+  newOrder        Int?
+  elementType     ScriptElementType?
+
+  authorId String
+  author   User   @relation(fields: [authorId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@index([scriptDraftId, createdAt])
+}
+
+model User {
+  id              String     @id
+  name            String
+  email           String
+  emailVerified   Boolean    @default(false)
+  image           String?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+  username        String?
+  displayUsername String?
+  sessions        Sessions[]
+  accounts        Accounts[]
+  passkeys        Passkeys[]
+
+  projects       Project[]
+  projectMembers ProjectMember[]
+  scripts        Script[]
+  comments       Comment[]
+  activities     Activity[]
+  draftChanges   DraftChange[]
+
+  @@unique([email])
+  @@unique([username])
+  @@map("users")
+}
+
+model Sessions {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("sessions")
+}
+
+model Accounts {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Verifications {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verifications")
+}
+
+model Passkeys {
+  id           String    @id
+  name         String?
+  publicKey    String
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  credentialID String
+  counter      Int
+  deviceType   String
+  backedUp     Boolean
+  transports   String?
+  createdAt    DateTime?
+  aaguid       String?
+
+  @@index([userId])
+  @@index([credentialID])
+  @@map("passkeys")
+}

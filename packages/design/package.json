@@ -1,0 +1,139 @@
+{
+  "name": "@lambda-studio/design",
+  "version": "0.0.1",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./button": {
+      "types": "./dist/lib/button.d.ts",
+      "import": "./dist/button.js",
+      "default": "./dist/button.js"
+    },
+    "./card": {
+      "types": "./dist/lib/card.d.ts",
+      "import": "./dist/card.js",
+      "default": "./dist/card.js"
+    },
+    "./combobox": {
+      "types": "./dist/lib/combobox.d.ts",
+      "import": "./dist/combobox.js",
+      "default": "./dist/combobox.js"
+    },
+    "./dock": {
+      "types": "./dist/lib/dock.d.ts",
+      "import": "./dist/dock.js",
+      "default": "./dist/dock.js"
+    },
+    "./field": {
+      "types": "./dist/lib/field.d.ts",
+      "import": "./dist/field.js",
+      "default": "./dist/field.js"
+    },
+    "./footer": {
+      "types": "./dist/lib/footer.d.ts",
+      "import": "./dist/footer.js",
+      "default": "./dist/footer.js"
+    },
+    "./header": {
+      "types": "./dist/lib/header.d.ts",
+      "import": "./dist/header.js",
+      "default": "./dist/header.js"
+    },
+    "./icon": {
+      "types": "./dist/lib/icon.d.ts",
+      "import": "./dist/icon.js",
+      "default": "./dist/icon.js"
+    },
+    "./input": {
+      "types": "./dist/lib/input.d.ts",
+      "import": "./dist/input.js",
+      "default": "./dist/input.js"
+    },
+    "./label": {
+      "types": "./dist/lib/label.d.ts",
+      "import": "./dist/label.js",
+      "default": "./dist/label.js"
+    },
+    "./layout": {
+      "types": "./dist/lib/layout.d.ts",
+      "import": "./dist/layout.js",
+      "default": "./dist/layout.js"
+    },
+    "./listbox": {
+      "types": "./dist/lib/listbox.d.ts",
+      "import": "./dist/listbox.js",
+      "default": "./dist/listbox.js"
+    },
+    "./menu": {
+      "types": "./dist/lib/menu.d.ts",
+      "import": "./dist/menu.js",
+      "default": "./dist/menu.js"
+    },
+    "./navigation": {
+      "types": "./dist/lib/navigation.d.ts",
+      "import": "./dist/navigation.js",
+      "default": "./dist/navigation.js"
+    },
+    "./password-input": {
+      "types": "./dist/password-lib/input.d.ts",
+      "import": "./dist/password-input.js",
+      "default": "./dist/password-input.js"
+    },
+    "./portal": {
+      "types": "./dist/lib/portal.d.ts",
+      "import": "./dist/portal.js",
+      "default": "./dist/portal.js"
+    },
+    "./shortcut": {
+      "types": "./dist/lib/shortcut.d.ts",
+      "import": "./dist/shortcut.js",
+      "default": "./dist/shortcut.js"
+    },
+    "./slot": {
+      "types": "./dist/lib/slot.d.ts",
+      "import": "./dist/slot.js",
+      "default": "./dist/slot.js"
+    },
+    "./spinner": {
+      "types": "./dist/lib/spinner.d.ts",
+      "import": "./dist/spinner.js",
+      "default": "./dist/spinner.js"
+    },
+    "./textarea": {
+      "types": "./dist/lib/textarea.d.ts",
+      "import": "./dist/textarea.js",
+      "default": "./dist/textarea.js"
+    },
+    "./toast": {
+      "types": "./dist/lib/toast.d.ts",
+      "import": "./dist/toast.js",
+      "default": "./dist/toast.js"
+    },
+    "./tooltip": {
+      "types": "./dist/lib/tooltip.d.ts",
+      "import": "./dist/tooltip.js",
+      "default": "./dist/tooltip.js"
+    }
+  },
+  "dependencies": {
+    "@headlessui/react": "^2.2.9",
+    "@heroicons/react": "^2.2.0",
+    "@radix-ui/react-tooltip": "~1.2.8",
+    "@radix-ui/react-slot": "~1.2.4",
+    "sonner": "^2.0.7"
+  },
+  "peerDependencies": {
+    "@lambda-studio/css": "workspace:*",
+    "@lambda-studio/context": "workspace:*",
+    "@lambda-studio/invariant": "workspace:*",
+    "@lambda-studio/isomorphic-helpers": "workspace:*"
+  }
+}

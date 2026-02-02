@@ -1,0 +1,32 @@
+{
+  "cSpell.words": [
+    "aaguid",
+    "cloudflare",
+    "cssmodule",
+    "cuid",
+    "datasource",
+    "esnext",
+    "healthcheck",
+    "Hoverable",
+    "isready",
+    "logline",
+    "memoises",
+    "minioadmin",
+    "unrs",
+    "uuid",
+    "whois"
+  ],
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit",
+    "source.organizeImports": "explicit",
+    "source.fixAll.eslint": "explicit"
+  },
+  "prettier.enable": true,
+  "tailwindCSS.experimental.configFile": "packages/css/src/theme.css",
+  "tailwindCSS.classFunctions": [
+    "cn",
+    "variants"
+  ]
+}
